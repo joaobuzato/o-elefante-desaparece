@@ -12,16 +12,22 @@
   ],
   "fotos": [
     {
-      "arquivo": "images/exemplo-chuva.svg",
-      "legenda": "foto de exemplo",
-      "largura": 320,
-      "altura": 240
-    },
-    {
       "arquivo": "images/cheiro-de-terra-molhada-my7n0sgu-1.jpg",
       "legenda": "Capa do EP Cheiro de Terra Molhada.",
       "largura": 960,
       "altura": 960
+    },
+    {
+      "arquivo": "images/cheiro-de-terra-molhada-my7s4xme-1.jpg",
+      "legenda": "Bruna Garlipp",
+      "largura": 960,
+      "altura": 640
+    },
+    {
+      "arquivo": "images/cheiro-de-terra-molhada-my7s4xme-2.jpg",
+      "legenda": "Cauã Thurler tocando de meia",
+      "largura": 960,
+      "altura": 720
     }
   ],
   "links": [],
