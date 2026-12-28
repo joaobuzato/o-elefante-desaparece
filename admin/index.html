@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Novo post :: O Elefante Desaparece</title>
+  <link rel="icon" href="../images/elefante.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <div class="pagina">
+    <section class="janela">
+      <div class="barra"><h2>Inserir artigo</h2></div>
+      <div class="miolo">
+        <p id="aviso" class="caixa">Carregando...</p>
+        <div id="escolha" class="linha" hidden>
+          <label for="post">Post:</label>
+          <select id="post"></select>
+          <a href="../index.html" target="_blank">ver o site</a>
+        </div>
+      </div>
+    </section>
+
+    <form id="form" hidden novalidate>
+      <section class="janela">
+        <div class="barra"><h2>Post</h2></div>
+        <div class="miolo campos">
+          <label>Título <input id="titulo" type="text" maxlength="120" required></label>
+          <label>Data <input id="data" type="date" required></label>
+          <p class="caixa">Tipo deste post: <b id="tipo">Texto</b></p>
+          <div id="so-texto" class="campos">
+            <label>Chamada na página inicial (opcional; vazio usa o começo do texto) <textarea id="resumo" rows="2" maxlength="300"></textarea></label>
+          </div>
+          <label>Artigo original (opcional) <input id="original" type="url" placeholder="https://"></label>
+        </div>
+      </section>
+
+      <section class="janela">
+        <div class="barra"><h2>Textos</h2></div>
+        <div class="miolo campos">
+          <p class="dica">Linha em branco separa parágrafos. Para negrito, escreva **assim**.</p>
+          <div id="blocos" class="campos"></div>
+          <button type="button" id="mais-bloco">+ bloco de texto</button>
+        </div>
+      </section>
+
+      <section class="janela">
+        <div class="barra"><h2>Fotos</h2></div>
+        <div class="miolo campos">
+          <label>Escolher fotos <input id="fotos" type="file" accept="image/*" multiple></label>
+          <p class="dica">Cada foto é reduzida para até 960 px de largura, em JPEG, ao salvar.</p>
+          <div id="lista-fotos" class="campos"></div>
+        </div>
+      </section>
+
+      <section class="janela">
+        <div class="barra"><h2>Música</h2></div>
+        <div class="miolo campos">
+          <p id="musica-atual" class="caixa" hidden></p>
+          <label>Arquivo (com música, o post entra no player) <input id="musica" type="file" accept="audio/*,.wav,.mp3,.ogg,.m4a,.flac"></label>
+          <label>Nome da faixa (vazio usa o título) <input id="faixa" type="text" maxlength="120"></label>
+          <button type="button" id="tirar-musica" hidden>Tirar a música deste post</button>
+        </div>
+      </section>
+
+      <section class="janela">
+        <div class="barra"><h2>Vídeos do YouTube</h2></div>
+        <div class="miolo campos">
+          <div id="videos" class="campos"></div>
+          <button type="button" id="mais-video">+ vídeo</button>
+        </div>
+      </section>
+
+      <section class="janela">
+        <div class="barra"><h2>Links externos</h2></div>
+        <div class="miolo campos">
+          <div id="links" class="campos"></div>
+          <button type="button" id="mais-link">+ link</button>
+        </div>
+      </section>
+
+      <section class="janela">
+        <div class="miolo campos">
+          <button type="submit" id="salvar">Salvar post</button>
+          <div id="resultado" class="caixa" role="status" hidden></div>
+        </div>
+      </section>
+    </form>
+  </div>
+
+  <script src="admin.js"></script>
+</body>
+</html>
