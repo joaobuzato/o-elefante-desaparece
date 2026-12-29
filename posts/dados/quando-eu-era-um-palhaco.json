@@ -1,0 +1,50 @@
+{
+  "slug": "quando-eu-era-um-palhaco",
+  "titulo": "Quando Eu Era Um Palhaço",
+  "data": "2026-12-29",
+  "resumo": "",
+  "original": "",
+  "blocos": [
+    {
+      "titulo": "",
+      "texto": "Quando eu (Buzato) era um palhaço, ou seja, quando eu era um recém chegado numa cidade 10 vezes maior do que a que eu nasci, ganhava 600 reais num estágio maluco e mesmo assim eu achava que tava no lugar que eu merecia mesmo: na merda. \n\nE tinha o detalhe que eu era o baixista da Punk Circus, uma banda de Punk Rock Circense onde todos são palhaços profissionais (e eu era um palhaço amador)."
+    },
+    {
+      "titulo": "Cifra",
+      "texto": "Essa música está no tom de Mi Maior.\n\nA7M - F#7m - C#7m - C#7m \n\nQuando eu era um palhaço\nEu sentia que o mundo inteiro cabia\nDentro dos meus braços\n\nSó me resta o cansaço\nE essa vontade de fazer piada de mim\nE assim \nMe curar\n\nA7M - F#7m - C#7m - C#7m\n\nA7M - G#7m - F#m // C#7m - E7 - F#m\nA7M - G#7m - F#m // C#7m - E7 - C#m\nQuando eu era um palhaço\nOs meus sapatos não eram\nGrandes demais pra mim\n\nE como eu não sei malabares\nEu passo Eu passo os meus dias\nJogando o futuro pros ares"
+    }
+  ],
+  "fotos": [
+    {
+      "arquivo": "images/quando-eu-era-um-palhaco-my8674kl-1.jpg",
+      "legenda": "Tocando Quando Eu Era Um Palhaço no Hoje é Dia de Som",
+      "largura": 960,
+      "altura": 720
+    },
+    {
+      "arquivo": "images/quando-eu-era-um-palhaco-my8674kl-2.jpg",
+      "legenda": "Chico",
+      "largura": 960,
+      "altura": 1280
+    },
+    {
+      "arquivo": "images/quando-eu-era-um-palhaco-my8674kl-3.jpg",
+      "legenda": "Bruna",
+      "largura": 960,
+      "altura": 1404
+    }
+  ],
+  "links": [
+    {
+      "rotulo": "A Música Malabares da Punk Circus",
+      "url": "https://open.spotify.com/intl-pt/track/5vIdZ0LFurgjlFwTRZQyZv"
+    }
+  ],
+  "videos": [
+    "Ro8tTg-MF14"
+  ],
+  "musica": {
+    "audio": "songs/quando-eu-era-um-palhaco-my8674kl.mp3",
+    "faixa": "Quando Eu Era Um Palhaço"
+  }
+}

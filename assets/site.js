@@ -253,4 +253,13 @@
     pagina.appendChild(janela("Outros posts", criarNovidades(), "janela-novidades"));
   }
   pagina.appendChild(contador());
+
+  /* ---------- fotos: clicar abre a imagem em nova guia, para baixar ---------- */
+  // O elefante do cabeçalho fica de fora: ele já é o link para a inicial.
+  conteudo.querySelectorAll("img").forEach(function (img) {
+    if (img.closest("a")) return;
+    var link = el("a", { href: img.getAttribute("src"), target: "_blank", rel: "noopener", title: "Abrir imagem em nova guia" });
+    img.replaceWith(link);
+    link.appendChild(img);
+  });
 })();

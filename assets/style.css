@@ -109,6 +109,7 @@ a:visited { color: #551a8b; }
 }
 .fotos { display: flex; flex-direction: column; gap: 10px; }
 .fotos figure { margin: 0; }
+.fotos a { display: block; }
 .fotos img { display: block; width: 100%; height: auto; border: 1px solid var(--tinta); }
 .fotos figcaption { font-size: 11px; text-align: center; margin-top: 3px; }
 .texto > :first-child { margin-top: 0; }

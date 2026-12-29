@@ -20,6 +20,13 @@ window.LETREIRO = "*** bem-vindo! o elefante sumiu, mas a música ficou *** aume
 
 window.POSTS = [
   {
+    slug: "quando-eu-era-um-palhaco",
+    titulo: "Quando Eu Era Um Palhaço",
+    data: "2026-12-29",
+    faixa: "Quando Eu Era Um Palhaço",
+    audio: "songs/quando-eu-era-um-palhaco-my8674kl.mp3"
+  },
+  {
     slug: "cheiro-de-terra-molhada",
     titulo: "Cheiro de Terra Molhada",
     data: "2026-12-27",
