@@ -1,0 +1,32 @@
+{
+  "slug": "_inicial",
+  "blocos": [
+    {
+      "titulo": "O Elefante Desaparece",
+      "texto": "Talvez você se pergunte o porquê do nome da banda, mas sinto muito em lhe dizer que a gente combinou de contar uma mentira diferente toda vez que alguém perguntar.\n\nA Banda é formada por **Bruna Garlipp** na guitarra e teclado, **Francisco 'OURSO' Adrião** no baixo, **Cauã Thurler** na bateria e **João Pedro Buzato** na guitarra e viola caipira.\n\nNós temos uma conta no Youtube com os shows completos e algumas coisinhas que a gente produziu junto! Acesse aqui [Youtube Do Elefante](https://www.youtube.com/@oelefantedesaparece)\n\nNós também temos uma conta no Instagram onde reunimos todas as nossas postagens, tem making off de tudo, tem as artes que fizeram pra nós, acesse aqui! [Instagram do Elefante](https://www.instagram.com/oelefantedesaparece)"
+    },
+    {
+      "titulo": "Por algum motivo, nossos caminhos se cruzaram.",
+      "texto": "Essa é uma página de uma banda independente, feita com carinho pra que todo mundo possa ouvir as músicas sem ter que assinar streaming nenhum.\n\nEscolha uma música pra ler um pouco sobre ela, ou aperte **tocar** no player e deixe rolar."
+    }
+  ],
+  "fotos": [
+    {
+      "arquivo": "images/banda-inicial.jpg",
+      "legenda": "Nois",
+      "alt": "Foto dos quatro membros da banda",
+      "largura": 320,
+      "altura": 240
+    },
+    {
+      "arquivo": "images/inicial-my8ru130-1.jpg",
+      "legenda": "Bruna, Buzato, Cauã e Xico (da esquerda pra direita)",
+      "largura": 960,
+      "altura": 720
+    }
+  ],
+  "links": [],
+  "videos": [
+    "Nm6LSWW7sCg"
+  ]
+}

@@ -16,7 +16,7 @@
       <div class="miolo">
         <p id="aviso" class="caixa">Carregando...</p>
         <div id="escolha" class="linha" hidden>
-          <label for="post">Post:</label>
+          <label for="post">Página:</label>
           <select id="post"></select>
           <a href="../index.html" target="_blank">ver o site</a>
         </div>
@@ -24,7 +24,14 @@
     </section>
 
     <form id="form" hidden novalidate>
-      <section class="janela">
+      <section class="janela so-inicial" hidden>
+        <div class="barra"><h2>Página inicial</h2></div>
+        <div class="miolo campos">
+          <label>Letreiro (passa no topo de todas as páginas) <textarea id="letreiro" rows="3"></textarea></label>
+        </div>
+      </section>
+
+      <section class="janela so-post">
         <div class="barra"><h2>Post</h2></div>
         <div class="miolo campos">
           <label>Título <input id="titulo" type="text" maxlength="120" required></label>
@@ -40,7 +47,7 @@
       <section class="janela">
         <div class="barra"><h2>Textos</h2></div>
         <div class="miolo campos">
-          <p class="dica">Linha em branco separa parágrafos. Para negrito, escreva **assim**.</p>
+          <p class="dica">Linha em branco separa parágrafos. Para negrito, escreva **assim**. Para link no meio do texto, [nome](https://endereço).</p>
           <div id="blocos" class="campos"></div>
           <button type="button" id="mais-bloco">+ bloco de texto</button>
         </div>
@@ -55,7 +62,7 @@
         </div>
       </section>
 
-      <section class="janela">
+      <section class="janela so-post">
         <div class="barra"><h2>Música</h2></div>
         <div class="miolo campos">
           <p id="musica-atual" class="caixa" hidden></p>

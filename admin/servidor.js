@@ -24,6 +24,10 @@ const LIMITE = 500 * 1024 * 1024;
 
 const LISTA = path.join(RAIZ, "assets", "lista.js");
 const DADOS = path.join(RAIZ, "posts", "dados");
+const HOME = path.join(RAIZ, "index.html");
+// o "_" garante que nenhum título de post gere o mesmo nome
+const INICIAL = "_inicial";
+const DADOS_INICIAL = path.join(DADOS, INICIAL + ".json");
 const LIXEIRA = path.join(RAIZ, "originais", "lixeira");
 
 const TIPOS = {
@@ -136,22 +140,26 @@ async function guardarEnvio(arquivo, pasta, nome) {
 }
 
 /* ---------- HTML do post ---------- */
+// [texto](https://endereço); o endereço pode ter um par de parênteses (Wikipédia)
+const LINK = /\[([^\]]+)\]\((https?:\/\/(?:[^\s()]|\([^\s()]*\))+)\)/g;
+
 function paragrafos(texto) {
   return texto.replace(/\r\n/g, "\n").split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean).map((p) =>
-    "      <p>" + esc(p).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\n/g, "<br>") + "</p>");
+    "      <p>" + esc(p).replace(LINK, '<a href="$2">$1</a>').replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\n/g, "<br>") + "</p>");
 }
 
 function blocoTexto(titulo, linhas) {
   return ['    <div class="texto">', ...(titulo ? ["      <h3>" + esc(titulo) + "</h3>"] : []), ...linhas, "    </div>"].join("\n");
 }
 
-function htmlDoPost(d) {
+// "raiz" é o caminho até a pasta do site: "../" nos posts, "" na inicial
+function partesDaPagina(d, raiz) {
   const partes = [];
 
   if (d.fotos.length) {
     partes.push(['    <div class="fotos">', ...d.fotos.map((f) => [
       "      <figure>",
-      '        <img src="../' + esc(encodeURI(f.arquivo)) + '" alt="' + esc(f.legenda || "Foto do post " + d.titulo) + '"' +
+      '        <img src="' + raiz + esc(encodeURI(f.arquivo)) + '" alt="' + esc(f.alt || f.legenda || (d.titulo ? "Foto do post " + d.titulo : "Foto da banda")) + '"' +
         (f.largura ? ' width="' + f.largura + '" height="' + f.altura + '"' : "") + ' loading="lazy">',
       ...(f.legenda ? ["        <figcaption>" + esc(f.legenda) + "</figcaption>"] : []),
       "      </figure>",
@@ -172,7 +180,12 @@ function htmlDoPost(d) {
       '        <li><a href="' + esc(l.url) + '" target="_blank" rel="noopener noreferrer">' + esc(l.rotulo || l.url) + "</a></li>"), "      </ul>"]));
   }
 
-  if (!d.blocos.length && !d.videos.length && !links.length) partes.push(blocoTexto(d.titulo, []));
+  return partes;
+}
+
+function htmlDoPost(d) {
+  const partes = partesDaPagina(d, "../");
+  if (!d.blocos.length && !d.videos.length && !d.links.length && !d.original) partes.push(blocoTexto(d.titulo, []));
 
   return `<!DOCTYPE html>
 <!-- Gerado pela página de inserção (admin). Edite por lá: mudanças feitas à mão aqui são sobrescritas. -->
@@ -199,9 +212,74 @@ ${partes.join("\n\n")}
 }
 
 /* ---------- salvar ---------- */
+const limpo = (v) => String(v || "").trim();
+
+function limparCorpo(p) {
+  const blocos = (p.blocos || []).map((b) => ({ titulo: limpo(b.titulo), texto: limpo(b.texto) })).filter((b) => b.titulo || b.texto);
+  const links = (p.links || []).filter((l) => limpo(l.url)).map((l) => ({ rotulo: limpo(l.rotulo), url: enderecoWeb(limpo(l.url)) }));
+  const videos = (p.videos || []).map(limpo).filter(Boolean).map((v) => {
+    const id = /^[A-Za-z0-9_-]{11}$/.test(v) ? v : idYoutube(v);
+    if (!id) throw new ErroDoUsuario("Não reconheci este link do YouTube: " + v);
+    return id;
+  });
+  return { blocos, links, videos };
+}
+
+// Converte as fotos novas na pasta temporária; "novos" e "originais" são copiados para o projeto no fim.
+async function prepararFotos(form, pedidas, antigas, prefixo, marca, tmp) {
+  const enviadas = form.getAll("fotos");
+  const fotos = [], novos = [], originais = [], otimizados = [];
+
+  for (const f of pedidas || []) {
+    const legenda = limpo(f.legenda);
+    if (f.arquivo) {
+      const existente = antigas.find((x) => x.arquivo === f.arquivo);
+      if (!existente) throw new ErroDoUsuario("Foto desconhecida: " + f.arquivo);
+      fotos.push({ ...existente, legenda });
+      continue;
+    }
+    const envio = enviadas[f.novo];
+    if (!envio || typeof envio === "string") throw new ErroDoUsuario("Uma das fotos não chegou ao servidor.");
+    const n = novos.length + 1;
+    const entrada = await guardarEnvio(envio, tmp, "foto" + n);
+    const saida = path.join(tmp, "foto" + n + "-web.jpg");
+    let medidas;
+    try { medidas = await otimizarFoto(entrada, saida); }
+    catch (e) {
+      console.error(e.message);
+      throw new ErroDoUsuario("Não consegui ler a foto " + envio.name + ". O arquivo pode estar corrompido ou num formato não suportado (HEIC, por exemplo). Tente em JPG ou PNG.");
+    }
+    const arquivo = `images/${prefixo}-${marca}-${n}.jpg`;
+    novos.push({ de: saida, para: arquivo });
+    originais.push({ de: entrada, nome: `${marca}-${n}${path.extname(entrada)}` });
+    otimizados.push({ nome: envio.name, antes: envio.size, depois: fs.statSync(saida).size });
+    fotos.push({ arquivo, legenda, ...medidas });
+  }
+  return { fotos, novos, originais, otimizados };
+}
+
+function copiarMidia(novos, originais, pastaOriginais) {
+  for (const pasta of [DADOS, path.join(RAIZ, "images"), path.join(RAIZ, "songs"), pastaOriginais]) {
+    fs.mkdirSync(pasta, { recursive: true });
+  }
+  for (const n of novos) fs.copyFileSync(n.de, path.join(RAIZ, n.para));
+  for (const o of originais) fs.copyFileSync(o.de, path.join(pastaOriginais, o.nome));
+}
+
+// Mídia que a página deixou de usar vai para originais/lixeira (nada é apagado de vez).
+function aposentarMidia(antes, emUso, prefixo, arquivoDados, posts) {
+  const outros = fs.readdirSync(DADOS).filter((n) => n !== path.basename(arquivoDados))
+    .map((n) => fs.readFileSync(path.join(DADOS, n), "utf8")).join("") +
+    fs.readFileSync(HOME, "utf8") + JSON.stringify(posts);
+  for (const arq of antes) {
+    const nome = path.basename(arq);
+    const destaPagina = nome.startsWith(prefixo + "-") || nome.startsWith(prefixo + ".");
+    if (destaPagina && !emUso.has(arq) && !outros.includes(arq)) paraLixeira(path.join(RAIZ, arq));
+  }
+}
+
 async function salvar(form) {
   const p = JSON.parse(String(form.get("dados") || "{}"));
-  const limpo = (v) => String(v || "").trim();
 
   const titulo = limpo(p.titulo);
   if (!titulo) throw new ErroDoUsuario("Preencha o título.");
@@ -222,50 +300,14 @@ async function salvar(form) {
     for (let n = 2; ocupado(slug); n++) slug = base + "-" + n;
   }
 
-  const blocos = (p.blocos || []).map((b) => ({ titulo: limpo(b.titulo), texto: limpo(b.texto) })).filter((b) => b.titulo || b.texto);
-  const links = (p.links || []).filter((l) => limpo(l.url)).map((l) => ({ rotulo: limpo(l.rotulo), url: enderecoWeb(limpo(l.url)) }));
-  const videos = (p.videos || []).map(limpo).filter(Boolean).map((v) => {
-    const id = /^[A-Za-z0-9_-]{11}$/.test(v) ? v : idYoutube(v);
-    if (!id) throw new ErroDoUsuario("Não reconheci este link do YouTube: " + v);
-    return id;
-  });
+  const { blocos, links, videos } = limparCorpo(p);
   const original = limpo(p.original) ? enderecoWeb(limpo(p.original)) : "";
 
   // Tudo é convertido numa pasta temporária; o projeto só muda se nada falhar.
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "elefante-"));
   try {
-    const enviadas = form.getAll("fotos");
     const marca = carimbo();
-    const novos = [];      // { de, para } copiados para o projeto no fim
-    const originais = [];  // { de, nome }
-    const otimizados = [];
-    const fotos = [];
-
-    for (const f of p.fotos || []) {
-      const legenda = limpo(f.legenda);
-      if (f.arquivo) {
-        const existente = antigo && antigo.fotos.find((x) => x.arquivo === f.arquivo);
-        if (!existente) throw new ErroDoUsuario("Foto desconhecida: " + f.arquivo);
-        fotos.push({ ...existente, legenda });
-        continue;
-      }
-      const envio = enviadas[f.novo];
-      if (!envio || typeof envio === "string") throw new ErroDoUsuario("Uma das fotos não chegou ao servidor.");
-      const n = novos.length + 1;
-      const entrada = await guardarEnvio(envio, tmp, "foto" + n);
-      const saida = path.join(tmp, "foto" + n + "-web.jpg");
-      let medidas;
-      try { medidas = await otimizarFoto(entrada, saida); }
-      catch (e) {
-        console.error(e.message);
-        throw new ErroDoUsuario("Não consegui ler a foto " + envio.name + ". O arquivo pode estar corrompido ou num formato não suportado (HEIC, por exemplo). Tente em JPG ou PNG.");
-      }
-      const arquivo = `images/${slug}-${marca}-${n}.jpg`;
-      novos.push({ de: saida, para: arquivo });
-      originais.push({ de: entrada, nome: `${marca}-${n}${path.extname(entrada)}` });
-      otimizados.push({ nome: envio.name, antes: envio.size, depois: fs.statSync(saida).size });
-      fotos.push({ arquivo, legenda, ...medidas });
-    }
+    const { fotos, novos, originais, otimizados } = await prepararFotos(form, p.fotos, antigo ? antigo.fotos : [], slug, marca, tmp);
 
     let musica = antigo && !p.removerMusica ? antigo.musica : null;
     const envio = form.get("musica");
@@ -284,7 +326,7 @@ async function salvar(form) {
     const primeiro = blocos.map((b) => b.texto).find(Boolean) || "";
     let resumo = limpo(p.resumo);
     if (!resumo && !musica) {
-      resumo = primeiro.replace(/\*\*/g, "").replace(/\s+/g, " ");
+      resumo = primeiro.replace(LINK, "$1").replace(/\*\*/g, "").replace(/\s+/g, " ");
       if (resumo.length > 160) resumo = resumo.slice(0, 157).trimEnd() + "...";
     }
 
@@ -301,11 +343,7 @@ async function salvar(form) {
     else lista.posts.unshift(entrada);
 
     /* a partir daqui o projeto é alterado */
-    for (const pasta of [DADOS, path.join(RAIZ, "images"), path.join(RAIZ, "songs"), path.join(RAIZ, "originais", slug)]) {
-      fs.mkdirSync(pasta, { recursive: true });
-    }
-    for (const n of novos) fs.copyFileSync(n.de, path.join(RAIZ, n.para));
-    for (const o of originais) fs.copyFileSync(o.de, path.join(RAIZ, "originais", slug, o.nome));
+    copiarMidia(novos, originais, path.join(RAIZ, "originais", slug));
 
     const arquivoHtml = path.join(RAIZ, "posts", slug + ".html");
     const arquivoDados = path.join(DADOS, slug + ".json");
@@ -315,20 +353,58 @@ async function salvar(form) {
     fs.writeFileSync(arquivoHtml, html);
     gravarLista(lista);
 
-    // Mídia que este post deixou de usar vai para originais/lixeira (nada é apagado de vez).
     if (antigo) {
       const emUso = new Set([...fotos.map((f) => f.arquivo), ...(musica ? [musica.audio] : [])]);
       const antes = [...antigo.fotos.map((f) => f.arquivo), ...(antigo.musica ? [antigo.musica.audio] : [])];
-      const outros = fs.readdirSync(DADOS).filter((n) => n !== slug + ".json").map((n) => fs.readFileSync(path.join(DADOS, n), "utf8")).join("") +
-        fs.readFileSync(path.join(RAIZ, "index.html"), "utf8") + JSON.stringify(lista.posts);
-      for (const arq of antes) {
-        const nome = path.basename(arq);
-        const destePost = nome.startsWith(slug + "-") || nome.startsWith(slug + ".");
-        if (destePost && !emUso.has(arq) && !outros.includes(arq)) paraLixeira(path.join(RAIZ, arq));
-      }
+      aposentarMidia(antes, emUso, slug, arquivoDados, lista.posts);
     }
 
     return { slug, tipo: musica ? "musica" : "texto", url: "/posts/" + slug + ".html", otimizados };
+  } finally {
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }
+}
+
+/* ---------- página inicial ---------- */
+function lerInicial() {
+  if (!fs.existsSync(DADOS_INICIAL)) throw new ErroDoUsuario("Não encontrei posts/dados/" + INICIAL + ".json, com o conteúdo da página inicial.");
+  return JSON.parse(fs.readFileSync(DADOS_INICIAL, "utf8"));
+}
+
+// Só o miolo de <main id="conteudo"> é trocado; o resto do index.html fica como está.
+function htmlDaInicial(d) {
+  const atual = fs.readFileSync(HOME, "utf8");
+  const miolo = /(<main id="conteudo">)[\s\S]*?([ \t]*<\/main>)/;
+  if (!miolo.test(atual)) throw new ErroDoUsuario('Não encontrei <main id="conteudo"> no index.html.');
+  const aviso = "    <!-- Gerado pela página de inserção (admin). Edite por lá: mudanças feitas à mão aqui são sobrescritas. -->";
+  return atual.replace(miolo, (_, abre, fecha) => abre + "\n" + [aviso, ...partesDaPagina(d, "")].join("\n\n") + "\n" + fecha);
+}
+
+async function salvarInicial(form) {
+  const p = JSON.parse(String(form.get("dados") || "{}"));
+  const lista = lerLista();
+  const antigo = lerInicial();
+  const { blocos, links, videos } = limparCorpo(p);
+  if (!blocos.length) throw new ErroDoUsuario("A página inicial precisa de pelo menos um bloco de texto.");
+
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "elefante-"));
+  try {
+    const marca = carimbo();
+    const { fotos, novos, originais, otimizados } = await prepararFotos(form, p.fotos, antigo.fotos, "inicial", marca, tmp);
+    const dados = { slug: INICIAL, blocos, fotos, links, videos };
+    const html = htmlDaInicial(dados);
+    lista.letreiro = limpo(p.letreiro).replace(/\s*\n\s*/g, " ");
+
+    /* a partir daqui o projeto é alterado */
+    copiarMidia(novos, originais, path.join(RAIZ, "originais", INICIAL));
+    paraLixeira(HOME, true);
+    paraLixeira(DADOS_INICIAL, true);
+    fs.writeFileSync(DADOS_INICIAL, JSON.stringify(dados, null, 2) + "\n");
+    fs.writeFileSync(HOME, html);
+    gravarLista(lista);
+    aposentarMidia(antigo.fotos.map((f) => f.arquivo), new Set(fotos.map((f) => f.arquivo)), "inicial", DADOS_INICIAL, lista.posts);
+
+    return { slug: INICIAL, url: "/index.html", otimizados };
   } finally {
     fs.rmSync(tmp, { recursive: true, force: true });
   }
@@ -398,14 +474,17 @@ const servidor = http.createServer(async (req, res) => {
       const dados = lerDados(caminho.slice("/api/posts/".length));
       return dados ? json(res, 200, dados) : json(res, 404, { erro: "Post não encontrado." });
     }
-    if (req.method === "POST" && caminho === "/api/posts") {
+    if (req.method === "GET" && caminho === "/api/inicial") {
+      return json(res, 200, { ...lerInicial(), letreiro: lerLista().letreiro });
+    }
+    if (req.method === "POST" && (caminho === "/api/posts" || caminho === "/api/inicial")) {
       // só aceita envios feitos pela própria página
       if (req.headers.origin !== "http://" + req.headers.host || req.headers["x-elefante"] !== "1") {
         return json(res, 403, { erro: "Envio recusado." });
       }
       const corpo = await lerCorpo(req);
       const form = await new Response(corpo, { headers: { "content-type": req.headers["content-type"] } }).formData();
-      const vez = fila.then(() => salvar(form));
+      const vez = fila.then(() => (caminho === "/api/inicial" ? salvarInicial : salvar)(form));
       fila = vez.catch(() => {});
       return json(res, 200, await vez);
     }

@@ -1,4 +1,4 @@
-/* Formulário de inserção e edição de posts. Só funciona em localhost, com admin/servidor.js. */
+/* Formulário de inserção e edição de posts e da página inicial. Só funciona em localhost, com admin/servidor.js. */
 (function () {
   "use strict";
 
@@ -10,6 +10,9 @@
     aviso.textContent = "Esta página só funciona no computador de quem cuida do site (localhost).";
     return;
   }
+
+  const INICIAL = "_inicial"; // valor da página inicial no seletor
+  const endereco = (s) => (s === INICIAL ? "/api/inicial" : "/api/posts/" + s);
 
   let slug = "";          // vazio = post novo
   let fotos = [];         // { arquivo } já salvas ou { file } novas, com legenda
@@ -95,12 +98,17 @@
     slug = d ? d.slug : "";
     form.reset();
     ["blocos", "videos", "links"].forEach((id) => $(id).replaceChildren());
-    $("titulo").value = d ? d.titulo : "";
-    $("data").value = d ? d.data : hoje();
-    $("resumo").value = d && !d.musica ? d.resumo : "";
-    $("original").value = d ? d.original : "";
+    const inicial = slug === INICIAL;
+    document.querySelectorAll(".so-post").forEach((no) => { no.hidden = inicial; });
+    document.querySelectorAll(".so-inicial").forEach((no) => { no.hidden = !inicial; });
+    $("salvar").textContent = inicial ? "Salvar página inicial" : "Salvar post";
+    $("letreiro").value = (d && d.letreiro) || "";
+    $("titulo").value = (d && d.titulo) || "";
+    $("data").value = (d && d.data) || hoje();
+    $("resumo").value = d && !d.musica ? d.resumo || "" : "";
+    $("original").value = (d && d.original) || "";
     fotos = d ? d.fotos.map((f) => ({ arquivo: f.arquivo, legenda: f.legenda })) : [];
-    musicaAtual = d ? d.musica : null;
+    musicaAtual = (d && d.musica) || null;
     removerMusica = false;
     $("faixa").value = musicaAtual ? musicaAtual.faixa : "";
     (d && d.blocos.length ? d.blocos : [{}]).forEach(novoBloco);
@@ -125,7 +133,11 @@
       o.disabled = !p.editavel;
       return o;
     });
-    $("post").replaceChildren(el("option", { value: "", texto: "+ Novo post" }), ...opcoes);
+    $("post").replaceChildren(
+      el("option", { value: "", texto: "+ Novo post" }),
+      el("option", { value: INICIAL, texto: "★ Página inicial" }),
+      ...opcoes,
+    );
     $("post").value = slug;
   }
 
@@ -133,7 +145,8 @@
     const escolhido = $("post").value;
     if (mudou && !confirm("Descartar o que ainda não foi salvo?")) { $("post").value = slug; return; }
     try {
-      preencher(escolhido ? await pedir("/api/posts/" + escolhido) : null);
+      preencher(escolhido ? await pedir(endereco(escolhido)) : null);
+      aviso.hidden = true;
     } catch (e) {
       aviso.hidden = false;
       aviso.className = "caixa erro";
@@ -163,6 +176,7 @@
     evento.preventDefault();
     const todos = (sel, fn) => [...document.querySelectorAll(sel)].map(fn);
     const envio = new FormData();
+    const inicial = slug === INICIAL;
     let novas = 0;
     const dados = {
       slug,
@@ -171,6 +185,7 @@
       resumo: $("resumo").value,
       original: $("original").value,
       faixa: $("faixa").value,
+      letreiro: $("letreiro").value,
       removerMusica,
       blocos: todos(".bloco", (b) => ({ titulo: b.querySelector(".b-titulo").value, texto: b.querySelector(".b-texto").value })),
       videos: todos(".v-url", (v) => v.value),
@@ -193,7 +208,7 @@
 
     let salvo;
     try {
-      salvo = await pedir("/api/posts", { method: "POST", headers: { "X-Elefante": "1" }, body: envio });
+      salvo = await pedir(inicial ? "/api/inicial" : "/api/posts", { method: "POST", headers: { "X-Elefante": "1" }, body: envio });
     } catch (e) {
       resultado.className = "caixa erro";
       resultado.textContent = "Não salvou: " + e.message;
@@ -205,12 +220,12 @@
 
     // recarrega o post salvo, para que um novo "Salvar" edite em vez de duplicar
     slug = salvo.slug;
-    preencher(await pedir("/api/posts/" + salvo.slug));
+    preencher(await pedir(endereco(salvo.slug)));
     await carregarLista();
     resultado.hidden = false;
     resultado.replaceChildren(
-      "Post salvo como " + (salvo.tipo === "musica" ? "música" : "texto") + ". ",
-      el("a", { href: salvo.url, target: "_blank", texto: "ver o post" }),
+      inicial ? "Página inicial salva. " : "Post salvo como " + (salvo.tipo === "musica" ? "música" : "texto") + ". ",
+      el("a", { href: salvo.url, target: "_blank", texto: inicial ? "ver a página" : "ver o post" }),
       el("ul", {}, salvo.otimizados.map((o) => el("li", { texto: o.nome + ": " + tamanho(o.antes) + " → " + tamanho(o.depois) }))),
     );
   });
