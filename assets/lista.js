@@ -28,7 +28,7 @@ window.POSTS = [
   },
   {
     slug: "distorcido-e-fora-lugar",
-    titulo: "Mesmo Distorcido e Fora Lugar",
+    titulo: "Distorcido e Fora do Lugar",
     data: "2026-12-27",
     faixa: "Mesmo Distorcido e Fora Lugar",
     audio: "songs/mesmo-distorcido-e-fora-lugar.mp3"

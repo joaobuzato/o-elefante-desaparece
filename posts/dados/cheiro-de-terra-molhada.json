@@ -7,7 +7,15 @@
   "blocos": [
     {
       "titulo": "Cheiro de Terra Molhada",
-      "texto": "Em breve a gente conta a história dessa música."
+      "texto": "Essa música é sobre um dos sentimentos mais difíceis de explicar que eu consigo pensar. É sobre estar no lugar certo, mas no momento errado. É sobre buscar pra sempre o mesmo prazer que você tinha quando era criança e corria solto pela rua, sentir os mesmos cheiros, provar o mesmo sorvete, correr na mesma praça. É uma música sobre casa de vó."
+    },
+    {
+      "titulo": "Cifra",
+      "texto": "Ela está no tom de Ré Maior e é iinteira na mesma progressão de acordes, você vai ver: \nD - Bm - F#m - F#m\n\nCheiro de terra molhada\nTarde Ensolarada\nE Nós dois\nCheiro de paixão antiga\nE parte da vida\nQue eu deixei pra depois\n\nCheiro de bolo no forno\nE um pedaço de mim \nCheiro de banho no cachorro \nE as flores do seu jardim\n\nCheiro de terra mo-lhada-a-a-a-a-a-a-a\nCheiro de terra mo-lhada-a-a-a-a-a-a-a\n\nCheiro de cidade em festa-a-a-a-a-a-a-a\nE um beijo seu na minha testa a-a-a-a-a-a-a\nE os sons são da cidade cheia-a-a-a-a-a-a-a\nE eu chorava de barriga cheia-a-a-a-a-a\n\nCheiro de terra molhada\nTarde Ensolarada\nE Nós dois\nCheiro de paixão antiga\n\nE parte da vida\nQue eu deixei pra depois\nCheiro de bolo no forno\nE um pedaço de mim \n\nCheiro de banho no cachorro \nE as flores do seu jardim\nCheiro de terra mo-lhada-a-a-a-a-a-a-a\nCheiro de terra mo-lhada-a-a-a-a-a-a-a\n\nCheiro de cidade em festa-a-a-a-a-a-a-a\nE um beijo seu na minha testa a-a-a-a-a-a-a\nE os sons da cidade cheia-a-a-a-a-a-a-a\nE eu chorava de barriga cheia-a-a-a-a-a"
+    },
+    {
+      "titulo": "",
+      "texto": "Eu (Buzato) me emocionei de verdade quando eu vi uma galera que eu não conhecia cantando minha musiquinha. Me deu a impressão que todo mundo conhecia a minha avó."
     }
   ],
   "fotos": [
@@ -30,7 +38,12 @@
       "altura": 720
     }
   ],
-  "links": [],
+  "links": [
+    {
+      "rotulo": "Música no Spotify (tem aqui no site, não precisa ir lá não hahaha",
+      "url": "https://open.spotify.com/intl-pt/track/57y4lRkOTg8YxY8SiPJRlV?autoplay_ok=1"
+    }
+  ],
   "videos": [
     "TL7-uaFH1TE"
   ],
