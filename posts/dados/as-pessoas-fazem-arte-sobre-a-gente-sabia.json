@@ -1,0 +1,47 @@
+{
+  "slug": "as-pessoas-fazem-arte-sobre-a-gente-sabia",
+  "titulo": "As pessoas fazem arte sobre a gente, sabia?",
+  "data": "2026-12-29",
+  "resumo": "Uma das coisas mais legais que aconteceram quando a gente se apresentou pela primeira vez foi perceber que O Elefante Desaparece significa coisas pras pessoas assim como as bandas que nós curtimos significam pra nós.",
+  "original": "",
+  "blocos": [
+    {
+      "titulo": "A arte é uma demanda sua pro mundo",
+      "texto": "Uma música pode ser uma viagem de carro tarde da noite pra encontrar alguém, pode ser uma tarde com seus amigos mais próximos, pode ser um término, pode ser um cheiro, uma música pode ser uma voz, pode ser uma crise de pânico dentro do Hospital Raul Sertã após tomar aquele remédio na veia, sabe qual? Pode ser tudo isso, mas as nossas músicas acabaram se tornando coisas LINDÍSSIMAS nas mãos de artistas talentosíssimos."
+    },
+    {
+      "titulo": "Santire Ateliê",
+      "texto": "Kamila do Santire Ateliê faz personalizações de roupas, faz acessórios artesanais, pinturas, mas o que ela fez do Elefante é esse **Elefante Desaparecendo** lindíssimo que tá prestes a virar adesivo e camisa. Eu amei num nível que to quase tatuando ele."
+    },
+    {
+      "titulo": "Maria Schueink",
+      "texto": "A Maria é uma artista braba demais que faz adesivos pra várias bandas do underground friburguense, inclusive agora tem os seus próprios adesivos! Ela também fez os cartazes do Punk Noel e os adesivos do Elefante Desaparece (Olha que coisa mais linda ?!?!?!)"
+    }
+  ],
+  "fotos": [
+    {
+      "arquivo": "images/as-pessoas-fazem-arte-sobre-a-gente-sabia-my8p13ti-1.jpg",
+      "legenda": "Kamila Santire",
+      "largura": 960,
+      "altura": 1320
+    },
+    {
+      "arquivo": "images/as-pessoas-fazem-arte-sobre-a-gente-sabia-my8rdgrn-1.jpg",
+      "legenda": "Maria Schueinck",
+      "largura": 852,
+      "altura": 1370
+    }
+  ],
+  "links": [
+    {
+      "rotulo": "Santire Ateliê",
+      "url": "https://www.instagram.com/santireatelie/"
+    },
+    {
+      "rotulo": "Maria Schueinck",
+      "url": "https://www.instagram.com/schueinck/"
+    }
+  ],
+  "videos": [],
+  "musica": null
+}

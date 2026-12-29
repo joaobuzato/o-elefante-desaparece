@@ -16,9 +16,15 @@
   A ordem aqui não importa: o site ordena pela data (mais novo primeiro).
 */
 
-window.LETREIRO = "*** bem-vindo! o elefante sumiu, mas a música ficou *** aumente o volume *** post novo no ar ***";
+window.LETREIRO = "*** Obrigado Por Visitar o Site Da Banda O Elefante Desaparece *** Próximos Shows: 16/01/2027 No Tranquilizze Lounge, em Rio Das Ostras!  *** Segue a gente no instagram e youtube! > @oelefantedesaparece < ***";
 
 window.POSTS = [
+  {
+    slug: "as-pessoas-fazem-arte-sobre-a-gente-sabia",
+    titulo: "As pessoas fazem arte sobre a gente, sabia?",
+    data: "2026-12-29",
+    resumo: "Uma das coisas mais legais que aconteceram quando a gente se apresentou pela primeira vez foi perceber que O Elefante Desaparece significa coisas pras pessoas assim como as bandas que nós curtimos significam pra nós."
+  },
   {
     slug: "quando-eu-era-um-palhaco",
     titulo: "Quando Eu Era Um Palhaço",
