@@ -213,6 +213,27 @@ button:active { border-color: var(--sombra) var(--claro) var(--claro) var(--somb
 .novidades-links { display: flex; flex-wrap: wrap; gap: 4px 16px; font-weight: bold; }
 .janela-novidades .miolo { padding: 4px; }
 
+/* ---------- mural de recados ---------- */
+.mural-form { display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px; }
+.mural-form label { display: flex; flex-direction: column; font-weight: bold; }
+.mural-form input,
+.mural-form textarea {
+  width: 100%;
+  padding: 3px 5px;
+  font: inherit;
+  font-weight: normal;
+  background: var(--claro);
+  color: var(--tinta);
+  border: 2px solid;
+  border-color: var(--sombra) var(--claro) var(--claro) var(--sombra);
+}
+.mural-form textarea { resize: vertical; }
+.mural-form button { align-self: flex-start; padding: 4px 14px; }
+.mural-form p { margin: 0; }
+.mural-form .armadilha { position: absolute; left: -9999px; }
+.mural-lista { overflow-wrap: anywhere; }
+.mural-lista article p { white-space: pre-line; }
+
 /* ---------- rodapé ---------- */
 .rodape { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; padding: 8px; }
 .digitos { display: inline-flex; gap: 1px; padding: 2px; background: var(--sombra); }

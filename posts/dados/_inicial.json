@@ -13,14 +13,14 @@
   "fotos": [
     {
       "arquivo": "images/banda-inicial.jpg",
-      "legenda": "Nois",
+      "legenda": "Cauã, Xico, Buzato e Bruna",
       "alt": "Foto dos quatro membros da banda",
       "largura": 320,
       "altura": 240
     },
     {
       "arquivo": "images/inicial-my8ru130-1.jpg",
-      "legenda": "Bruna, Buzato, Cauã e Xico (da esquerda pra direita)",
+      "legenda": "Nois",
       "largura": 960,
       "altura": 720
     }
