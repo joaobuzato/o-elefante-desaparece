@@ -20,6 +20,12 @@ window.LETREIRO = "*** Obrigado Por Visitar o Site Da Banda O Elefante Desaparec
 
 window.POSTS = [
   {
+    slug: "a-arte-e-os-artistas",
+    titulo: "A Arte e os Artistas",
+    data: "2026-12-30",
+    resumo: "Todo mundo que já trabalhou com a gente ou que nós admiramos na cena da arte da cidade! Você vai conhecer gente boa demais aqui!!!"
+  },
+  {
     slug: "as-pessoas-fazem-arte-sobre-a-gente-sabia",
     titulo: "As pessoas fazem arte sobre a gente, sabia?",
     data: "2026-12-29",

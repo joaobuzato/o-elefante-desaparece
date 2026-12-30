@@ -1,0 +1,46 @@
+{
+  "slug": "a-arte-e-os-artistas",
+  "titulo": "A Arte e os Artistas",
+  "data": "2026-12-30",
+  "resumo": "Todo mundo que já trabalhou com a gente ou que nós admiramos na cena da arte da cidade! Você vai conhecer gente boa demais aqui!!!",
+  "original": "",
+  "blocos": [
+    {
+      "titulo": "Elefanters do Audiovisual",
+      "texto": "Uma das fotógrafas mais fodas, autora da maior parte das fotos da banda, a Vittória Navarro tem uma visão tão linda do mundo que a gente pegou emprestado! As fotos lindas dela estão aqui: [Vittória Navarro no Instagram](https://www.instagram.com/vittoria_navarro/).\n\nO Videomaker com a handycam e uma visão analógica que a gente também pegou emprestado (hehehe, a gente não inventou nada mesmo), o Gustavo Nery tá presente nos registros fodas dos nossos shows, e suas produções estão aqui ó: [Gustavo Nery no Instagram](https://www.instagram.com/g.rocnery/).\n\nO Beto Corrêa é um fotógrafo amigo da banda desde antes da formação atual, tendo registrado a PRIMEIRA apresentação, na Jamyland (2025). O Beto também registrou o Punk Noel de forma incrível! [Instagram do Beto](https://www.instagram.com/betocorreafriba/)\n\nOutro fotógrafo de muita qualidade que conhecemos é o Tiago Pinho, que fez registros ABSURDOS do Punk Noel, e guarda suas fotos bem aqui: [Tiago Pinho no Instagram](https://www.instagram.com/tiago.pinho.av/)."
+    },
+    {
+      "titulo": "Desenhistas, Designers, Estilistas!",
+      "texto": "Simplesmente Kamila Santire, que fez as artes da banda e várias personalizações das camisas da banda! Todo o trabalho dela tá exposto no instagram lá do Santire Ateliê, que você pode acessar aqui: [Santire Ateliê no Instagram](https://www.instagram.com/santireatelie/)"
+    }
+  ],
+  "fotos": [
+    {
+      "arquivo": "images/a-arte-e-os-artistas-mya6p4x1-1.jpg",
+      "legenda": "Vittória Navarro",
+      "largura": 515,
+      "altura": 644
+    },
+    {
+      "arquivo": "images/a-arte-e-os-artistas-mya6p4x1-2.jpg",
+      "legenda": "O Elefante Desaparece (Foto do Beto Corrêa)",
+      "largura": 960,
+      "altura": 640
+    },
+    {
+      "arquivo": "images/a-arte-e-os-artistas-mya6p4x1-3.jpg",
+      "legenda": "Registro do Tiago Pinho lá no Punk Noel (2026)",
+      "largura": 960,
+      "altura": 640
+    },
+    {
+      "arquivo": "images/a-arte-e-os-artistas-mya8e2g4-1.jpg",
+      "legenda": "Bruna com uma camisa customizada pela Kamila Santire",
+      "largura": 960,
+      "altura": 640
+    }
+  ],
+  "links": [],
+  "videos": [],
+  "musica": null
+}

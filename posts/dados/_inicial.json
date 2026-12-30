@@ -23,6 +23,18 @@
       "legenda": "Nois",
       "largura": 960,
       "altura": 720
+    },
+    {
+      "arquivo": "images/inicial-mya3fa93-1.jpg",
+      "legenda": "Xico",
+      "largura": 960,
+      "altura": 1280
+    },
+    {
+      "arquivo": "images/inicial-mya3fa93-2.jpg",
+      "legenda": "Show do Elefante Desaparece no Punk Noel",
+      "largura": 960,
+      "altura": 640
     }
   ],
   "links": [],
