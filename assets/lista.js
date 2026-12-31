@@ -20,6 +20,12 @@ window.LETREIRO = "*** Obrigado Por Visitar o Site Da Banda O Elefante Desaparec
 
 window.POSTS = [
   {
+    slug: "the-chernobru-final-edition-guitarra-teclado-flauta-e-backin",
+    titulo: "The Chernobru Final Edition - Guitarra, teclado, flauta e backing vocals",
+    data: "2026-12-31",
+    resumo: "Quem é essa tal de Bruna Garlipp?"
+  },
+  {
     slug: "a-arte-e-os-artistas",
     titulo: "A Arte e os Artistas",
     data: "2026-12-30",

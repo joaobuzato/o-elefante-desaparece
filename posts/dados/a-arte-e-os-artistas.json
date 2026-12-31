@@ -11,7 +11,11 @@
     },
     {
       "titulo": "Desenhistas, Designers, Estilistas!",
-      "texto": "Simplesmente Kamila Santire, que fez as artes da banda e várias personalizações das camisas da banda! Todo o trabalho dela tá exposto no instagram lá do Santire Ateliê, que você pode acessar aqui: [Santire Ateliê no Instagram](https://www.instagram.com/santireatelie/)"
+      "texto": "Simplesmente Kamila Santire, que fez as artes da banda e várias personalizações das camisas da banda! Todo o trabalho dela tá exposto no instagram lá do Santire Ateliê, que você pode acessar aqui: [Santire Ateliê no Instagram](https://www.instagram.com/santireatelie/)\n\nRachel Sardou, uma das nossas amigas mais talentosas também, uma estilista muito fora da curva com ideias novinhas em folha. Amo todas as personalizações dela!!! Aqui está o instagram dela! [Rachel Sardou no Instagram](https://www.instagram.com/arachelcomch/)\n\nUma desenhista e designer que não poderia ficar de fora dessa lista é a Maria Schueinck, que fez os adesivos da banda e tá sempre na organização dos nossos eventos mais legais! [Maria Schueinck](https://www.instagram.com/schueinck/)"
+    },
+    {
+      "titulo": "Bandas Amigas!",
+      "texto": "O verdadeiro cenário underground REALMENTE são os amigos que fazemos pelo caminho! Vamos citar umas bandas que nos acompanharam, tocaram junto com a gente, que a gente tocou junto com eles e coisa e tal e tal e coisa. \n\nPunk Circus. Uma banda lendária da cidade de Nova Friburgo, levando um espetáculo de Circo pra um palco ao som de um Punk Rock Circense único! O Buzato ainda toca com eles as vezes. Dalmo Latini, Leo Abelha e o João Albuquerque são artistas em várias frentes, mas no rock n roll eles são uma força da natureza. Sabe a música Quando Eu Era Um Palhaço? Então. [Punk Circus no Instagram](https://www.instagram.com/punk.circus/)\n\nNão poderíamos deixar de fora a Fishnets! Banda em que a Bruna Garlipp toca junto com o Kwan, Gabriel e a Anna! No repertório deles só tem a nata do pop punk e emo dos anos 2000, coisa fina e de qualidade! [Fishnets no Instagram](https://www.instagram.com/bandafishnets/)"
     }
   ],
   "fotos": [
@@ -38,9 +42,29 @@
       "legenda": "Bruna com uma camisa customizada pela Kamila Santire",
       "largura": 960,
       "altura": 640
+    },
+    {
+      "arquivo": "images/a-arte-e-os-artistas-mybm6ddk-1.jpg",
+      "legenda": "Adesivos de Geral",
+      "largura": 960,
+      "altura": 768
+    },
+    {
+      "arquivo": "images/a-arte-e-os-artistas-mybn662b-1.jpg",
+      "legenda": "Punk Circus cheio de convidados no palco!",
+      "largura": 960,
+      "altura": 640
+    },
+    {
+      "arquivo": "images/a-arte-e-os-artistas-mybn662b-2.jpg",
+      "legenda": "Anna Freire da Fishnets!",
+      "largura": 960,
+      "altura": 640
     }
   ],
   "links": [],
-  "videos": [],
+  "videos": [
+    "Kd3_CaA-owI"
+  ],
   "musica": null
 }
